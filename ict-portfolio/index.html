@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="th" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รัฐภูมิ จันเครือยิ้ม | SPU ICT Portfolio</title>
+  <meta name="description" content="Portfolio ของ นายรัฐภูมิ จันเครือยิ้ม - นักศึกษาชั้นปีที่ 2 สาขาเทคโนโลยีสารสนเทศและการสื่อสาร (ICT) มหาวิทยาลัยศรีปทุม">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22%20viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
+  
+  <!-- Google Fonts: Inter & Kanit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Kanit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Kanit', 'Inter', 'sans-serif'],
+            mono: ['Fira Code', 'monospace']
+          },
+          colors: {
+            spu: {
+              pink: '#ec4899',
+              cyan: '#06b6d4',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Glassmorphism Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen selection:bg-cyan-500 selection:text-white transition-colors duration-300 relative overflow-x-hidden">
+
+  <!-- Ambient Dynamic Lighting Background -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-cyan-500/20 dark:bg-cyan-500/15 rounded-full blur-[130px]"></div>
+    <div class="absolute top-1/3 -right-40 w-[28rem] h-[28rem] bg-pink-500/15 dark:bg-pink-500/10 rounded-full blur-[140px]"></div>
+  </div>
+
+  <!-- Top Floating Utility Header (Language & Theme Toggle) -->
+  <header class="fixed top-4 right-4 z-50 flex items-center gap-3">
+    <!-- Language Switcher [TH / EN] -->
+    <div class="glass-pill p-1 flex items-center shadow-lg rounded-full border border-white/20 dark:border-white/10 backdrop-blur-md bg-white/70 dark:bg-slate-900/70">
+      <button id="langThBtn" class="px-3 py-1 text-xs font-semibold rounded-full transition-all duration-200 bg-cyan-500 text-white shadow-sm" onclick="setLanguage('th')">TH</button>
+      <button id="langEnBtn" class="px-3 py-1 text-xs font-semibold rounded-full transition-all duration-200 text-slate-600 dark:text-slate-300 hover:text-cyan-500 dark:hover:text-cyan-400" onclick="setLanguage('en')">EN</button>
+    </div>
+
+    <!-- Theme Switcher -->
+    <button id="themeToggleBtn" onclick="toggleTheme()" class="glass-btn p-2.5 rounded-full shadow-lg border border-white/20 dark:border-white/10 backdrop-blur-md bg-white/70 dark:bg-slate-900/70 text-slate-700 dark:text-amber-300 hover:scale-105 active:scale-95 transition-all" aria-label="Toggle Theme">
+      <i id="themeIcon" class="fa-solid fa-moon text-lg"></i>
+    </button>
+
+    <!-- Mobile Nav Toggle -->
+    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden glass-btn p-2.5 rounded-full shadow-lg border border-white/20 dark:border-white/10 backdrop-blur-md bg-white/70 dark:bg-slate-900/70 text-slate-700 dark:text-slate-200" aria-label="Toggle Menu">
+      <i class="fa-solid fa-bars text-lg"></i>
+    </button>
+  </header>
+
+  <!-- Main Container: Layout with Sticky Left Vertical Sidebar -->
+  <div class="flex min-h-screen relative z-10 max-w-7xl mx-auto">
+    
+    <!-- ==================== SIDEBAR NAVIGATION (STICKY LEFT) ==================== -->
+    <aside id="sidebarNav" class="fixed inset-y-0 left-0 z-40 w-72 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out lg:sticky lg:top-0 lg:h-screen p-5 flex flex-col justify-between backdrop-blur-xl bg-slate-900/80 lg:bg-slate-900/60 dark:bg-slate-950/70 border-r border-white/10 shadow-2xl">
+      <div>
+        <!-- Profile Mini Header -->
+        <div class="flex items-center gap-3 pb-6 border-b border-white/10">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 via-pink-500 to-indigo-600 flex items-center justify-center text-white shadow-lg text-lg font-bold">
+            RC
+          </div>
+          <div>
+            <h2 class="font-bold text-slate-100 text-sm leading-tight" id="sideNavName">รัฐภูมิ จันเครือยิ้ม</h2>
+            <p class="text-xs text-cyan-400 font-mono mt-0.5" data-i18n="side_role">นักศึกษา ICT ชั้นปีที่ 2</p>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="mt-6 space-y-2">
+          <a href="#about" class="nav-item flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium transition-all group active">
+            <i class="fa-solid fa-user text-base text-cyan-400 w-5 text-center"></i>
+            <span data-i18n="nav_about">ข้อมูลส่วนตัว</span>
+          </a>
+          <a href="#education" class="nav-item flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium transition-all group text-slate-400 hover:text-slate-100 hover:bg-white/5">
+            <i class="fa-solid fa-graduation-cap text-base text-cyan-400 w-5 text-center"></i>
+            <span data-i18n="nav_education">ประวัติการศึกษา</span>
+          </a>
+          <a href="#skills" class="nav-item flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium transition-all group text-slate-400 hover:text-slate-100 hover:bg-white/5">
+            <i class="fa-solid fa-laptop-code text-base text-cyan-400 w-5 text-center"></i>
+            <span data-i18n="nav_skills">ทักษะ</span>
+          </a>
+          <a href="#certifications" class="nav-item flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-medium transition-all group text-slate-400 hover:text-slate-100 hover:bg-white/5">
+            <i class="fa-solid fa-certificate text-base text-cyan-400 w-5 text-center"></i>
+            <span data-i18n="nav_certs">การฝึกอบรม & ใบรับรอง</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Quick Contact Info in Sidebar Footer -->
+      <div class="pt-4 border-t border-white/10 space-y-2 text-xs text-slate-400">
+        <div class="flex items-center gap-2.5 truncate">
+          <i class="fa-solid fa-envelope text-cyan-400 w-4"></i>
+          <span class="truncate">loverattapoom12@gmail.com</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-phone text-cyan-400 w-4"></i>
+          <span>0992928042</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-location-dot text-cyan-400 w-4"></i>
+          <span>จ.พิษณุโลก</span>
+        </div>
+        <div class="flex items-center gap-2 pt-2 justify-center text-[11px] text-pink-400/90 font-medium">
+          <i class="fa-solid fa-university"></i>
+          <span>มหาวิทยาลัยศรีปทุม</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Overlay Backdrop -->
+    <div id="mobileOverlay" onclick="toggleMobileMenu()" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-30 hidden lg:hidden"></div>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-1 w-full px-4 sm:px-8 py-10 lg:py-14 space-y-16 max-w-4xl">
+
+      <!-- ==================== 1. ข้อมูลส่วนตัว (HERO & PERSONAL DETAILS) ==================== -->
+      <section id="about" class="pt-4 scroll-mt-20">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden">
+          <div class="flex flex-col md:flex-row items-center gap-8 md:gap-10 relative z-10">
+            
+            <!-- Real Student Profile Image -->
+            <div class="relative group flex-shrink-0">
+              <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-full p-1 bg-gradient-to-tr from-cyan-400 via-pink-500 to-indigo-500 shadow-xl shadow-cyan-500/25">
+                <img id="profileImageDisplay" src="images/profile.jpg" alt="นายรัฐภูมิ จันเครือยิ้ม" class="w-full h-full object-cover object-top rounded-full bg-slate-800">
+              </div>
+              
+              <!-- Change Profile Image Button Overlay -->
+              <label for="profileImageInput" class="absolute inset-0 rounded-full bg-slate-950/70 opacity-0 group-hover:opacity-100 flex flex-col items-center justify-center text-white cursor-pointer transition-all duration-300 backdrop-blur-sm">
+                <i class="fa-solid fa-camera text-2xl mb-1 text-cyan-400"></i>
+                <span class="text-xs font-medium" data-i18n="hero_change_photo">เปลี่ยนรูปถ่าย</span>
+              </label>
+              <input type="file" id="profileImageInput" accept="image/*" class="hidden" onchange="handleProfileImageUpload(event)">
+              
+              <span class="absolute bottom-2 right-2 bg-gradient-to-r from-pink-500 to-cyan-500 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1 border border-white/20">
+                <i class="fa-solid fa-graduation-cap"></i> ปีที่ 2
+              </span>
+            </div>
+
+            <!-- Profile Details Content -->
+            <div class="flex-1 text-center md:text-left space-y-4">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span data-i18n="hero_role">สาขาเทคโนโลยีสารสนเทศและการสื่อสาร (ICT) มหาวิทยาลัยศรีปทุม</span>
+              </div>
+              
+              <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                <span id="heroNameTh">รัฐภูมิ จันเครือยิ้ม</span>
+                <span class="block text-xl font-light text-slate-300 mt-1" id="heroNameEn">Rattapoon Chankhrueayim</span>
+              </h1>
+
+              <!-- Stats Bar -->
+              <div class="grid grid-cols-3 gap-3 pt-1">
+                <div class="glass-subcard p-3 rounded-2xl border border-white/10 text-center">
+                  <span class="text-xs text-slate-400 block" data-i18n="hero_gpax_label">เกรดเฉลี่ย</span>
+                  <span class="text-2xl font-black text-cyan-400 font-mono">3.22</span>
+                </div>
+                <div class="glass-subcard p-3 rounded-2xl border border-white/10 text-center">
+                  <span class="text-xs text-slate-400 block" data-i18n="hero_status_label">สถานะ</span>
+                  <span class="text-sm font-bold text-emerald-400 block mt-1" data-i18n="hero_status_val">
+                    กำลังศึกษาอยู่ (ปีที่ 2)
+                  </span>
+                </div>
+                <div class="glass-subcard p-3 rounded-2xl border border-white/10 text-center">
+                  <span class="text-xs text-slate-400 block" data-i18n="hero_focus_label">วิชาที่ชอบ</span>
+                  <span class="text-sm font-bold text-pink-400 font-mono block mt-1">ICT24167</span>
+                </div>
+              </div>
+
+              <!-- Contact & Actions -->
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
+                <a href="mailto:loverattapoom12@gmail.com" class="btn-primary inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold shadow-md transition-all">
+                  <i class="fa-solid fa-envelope"></i>
+                  <span>loverattapoom12@gmail.com</span>
+                </a>
+                <a href="tel:0992928042" class="btn-secondary inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all">
+                  <i class="fa-solid fa-phone text-cyan-400"></i>
+                  <span>0992928042</span>
+                </a>
+              </div>
+
+              <!-- Address -->
+              <div class="text-xs text-slate-400 flex items-center justify-center md:justify-start gap-2 pt-1">
+                <i class="fa-solid fa-house text-cyan-400"></i>
+                <span data-i18n="hero_address">บ้านเลขที่ 80/1 ม.1 ต.ชมพู อ.เนินมะปราง จ.พิษณุโลก</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. ประวัติการศึกษา (EDUCATION) ==================== -->
+      <section id="education" class="scroll-mt-20 space-y-5">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <h2 class="text-xl font-bold text-white" data-i18n="edu_heading">ประวัติการศึกษา</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          
+          <!-- Sripatum University -->
+          <div class="glass-card rounded-2xl p-6 border border-white/10 space-y-3">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/25" data-i18n="edu_status_badge">
+              กำลังศึกษาอยู่ (ชั้นปีที่ 2)
+            </span>
+            <div>
+              <h3 class="text-base font-bold text-white" data-i18n="edu_uni">มหาวิทยาลัยศรีปทุม</h3>
+              <p class="text-sm text-pink-400 font-medium mt-0.5" data-i18n="edu_major">
+                สาขาเทคโนโลยีสารสนเทศและการสื่อสาร - ICT
+              </p>
+            </div>
+            <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+              <span>เกรดเฉลี่ย: <strong class="text-cyan-400 font-mono text-sm">3.22</strong></span>
+              <span>วิชาที่ชอบ: <strong class="text-pink-400 font-mono text-sm">ICT24167</strong></span>
+            </div>
+          </div>
+
+          <!-- Phitsanulok Technical College -->
+          <div class="glass-card rounded-2xl p-6 border border-white/10 space-y-3">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/10 text-slate-300 border border-white/10" data-i18n="edu_school_label">
+              การศึกษาระดับมัธยม / ปวช.
+            </span>
+            <div>
+              <h3 class="text-base font-bold text-white" data-i18n="edu_school_name">วิทยาลัยเทคนิคพิษณุโลก</h3>
+              <p class="text-xs text-slate-400 mt-1">จังหวัดพิษณุโลก</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== 3. ทักษะ (SKILLS) ==================== -->
+      <section id="skills" class="scroll-mt-20 space-y-5">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+            <i class="fa-solid fa-laptop-code"></i>
+          </div>
+          <h2 class="text-xl font-bold text-white" data-i18n="skills_heading">ทักษะความเชี่ยวชาญ</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          
+          <!-- Category 1: Programming Languages -->
+          <div class="glass-card rounded-2xl p-5 border border-white/10 space-y-3">
+            <div class="flex items-center gap-2.5 pb-2 border-b border-white/10">
+              <i class="fa-solid fa-code text-cyan-400"></i>
+              <h3 class="font-bold text-sm text-white" data-i18n="skill_cat1">Programming Languages</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">Python</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Frontend -->
+          <div class="glass-card rounded-2xl p-5 border border-white/10 space-y-3">
+            <div class="flex items-center gap-2.5 pb-2 border-b border-white/10">
+              <i class="fa-solid fa-palette text-pink-400"></i>
+              <h3 class="font-bold text-sm text-white" data-i18n="skill_cat2">Frontend</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-tag">HTML</span>
+              <span class="skill-tag">CSS</span>
+              <span class="skill-tag">Tailwind CSS</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Backend & DB -->
+          <div class="glass-card rounded-2xl p-5 border border-white/10 space-y-3">
+            <div class="flex items-center gap-2.5 pb-2 border-b border-white/10">
+              <i class="fa-solid fa-server text-teal-400"></i>
+              <h3 class="font-bold text-sm text-white" data-i18n="skill_cat3">Backend & Database</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-tag">Node.js</span>
+              <span class="skill-tag">Express</span>
+              <span class="skill-tag">MySQL</span>
+            </div>
+          </div>
+
+          <!-- Category 4: Tools -->
+          <div class="glass-card rounded-2xl p-5 border border-white/10 space-y-3">
+            <div class="flex items-center gap-2.5 pb-2 border-b border-white/10">
+              <i class="fa-solid fa-toolbox text-indigo-400"></i>
+              <h3 class="font-bold text-sm text-white" data-i18n="skill_cat4">Tools & DevOps</h3>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">GitHub</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ==================== 4. การฝึกอบรม & ใบรับรอง (TRAINING & CERTIFICATIONS) ==================== -->
+      <section id="certifications" class="scroll-mt-20 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+              <i class="fa-solid fa-certificate"></i>
+            </div>
+            <div>
+              <h2 class="text-xl font-bold text-white" data-i18n="cert_heading">การฝึกอบรม & ใบรับรอง</h2>
+              <p class="text-xs text-slate-400">สถาบันพัฒนาบุคลากรภาครัฐด้านดิจิทัล (TDGA / DGA)</p>
+            </div>
+          </div>
+
+          <!-- Add Certification Button (CRUD) -->
+          <button onclick="openAddCertModal()" class="btn-primary inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold shadow-md self-start sm:self-auto">
+            <i class="fa-solid fa-plus"></i>
+            <span data-i18n="cert_btn_add">➕ เพิ่มใบรับรอง</span>
+          </button>
+        </div>
+
+        <!-- Certifications List Container -->
+        <div id="certsList" class="grid grid-cols-1 gap-4 pt-1">
+          <!-- Dynamically Rendered by js/app.js -->
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="pt-8 pb-6 border-t border-white/10 text-center text-xs text-slate-400 space-y-1">
+        <p>รัฐภูมิ จันเครือยิ้ม (Rattapoon Chankhrueayim)</p>
+        <p class="text-slate-500 font-mono text-[11px]">
+          สาขาเทคโนโลยีสารสนเทศและการสื่อสาร (ICT) มหาวิทยาลัยศรีปทุม
+        </p>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Modal: Certification Add / Edit Modal -->
+  <div id="certModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md hidden opacity-0 transition-opacity duration-200">
+    <div class="glass-modal w-full max-w-lg rounded-3xl p-6 sm:p-8 border border-white/20 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <h3 id="certModalTitle" class="text-lg font-bold text-white">➕ เพิ่มใบรับรองใหม่</h3>
+        <button onclick="closeCertModal()" class="text-slate-400 hover:text-white text-lg p-1">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="certForm" onsubmit="handleSaveCert(event)" class="space-y-4">
+        <input type="hidden" id="certId">
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">ชื่อหลักสูตร / ใบรับรอง *</label>
+          <input type="text" id="certTitle" required class="form-input" placeholder="เช่น หลักสูตรทักษะเอไอระดับพื้นฐาน (AI Basics)">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">สถาบันผู้ออกให้ *</label>
+            <input type="text" id="certIssuer" required class="form-input" placeholder="เช่น TDGA / DGA">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">วันที่ได้รับ *</label>
+            <input type="text" id="certDate" required class="form-input" placeholder="เช่น 22 กรกฎาคม 2568">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">จำนวนชั่วโมงเรียน</label>
+            <input type="text" id="certHours" class="form-input" placeholder="เช่น 2:30 ชั่วโมง">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">รหัสเอกสาร / Verify Code</label>
+            <input type="text" id="certCode" class="form-input" placeholder="เช่น e4c8a943">
+          </div>
+        </div>
+
+        <!-- PDF Attachment Selector -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">ไฟล์เอกสาร PDF หรือ URL</label>
+          <div class="flex gap-2">
+            <input type="text" id="certPdfUrl" class="form-input flex-1" placeholder="certificates/... หรือ URL">
+            <label class="btn-secondary px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+              <i class="fa-solid fa-paperclip text-cyan-400"></i>
+              <span>เลือกไฟล์</span>
+              <input type="file" id="certPdfFileInput" accept="application/pdf" class="hidden" onchange="handleCertPdfFile(event)">
+            </label>
+          </div>
+          <p id="certPdfFileInfo" class="text-xs text-cyan-400 mt-1 hidden"></p>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-3 border-t border-white/10">
+          <button type="button" onclick="closeCertModal()" class="btn-secondary px-4 py-2 rounded-xl text-xs font-semibold">ยกเลิก</button>
+          <button type="submit" class="btn-primary px-5 py-2 rounded-xl text-xs font-semibold shadow-md">บันทึกข้อมูล</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: PDF Document Viewer Modal -->
+  <div id="pdfViewerModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden opacity-0 transition-opacity duration-200">
+    <div class="glass-modal w-full max-w-4xl h-[85vh] rounded-3xl p-4 sm:p-6 border border-white/20 shadow-2xl flex flex-col space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-white/10">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-file-pdf text-red-400 text-xl"></i>
+          <h3 id="pdfViewerTitle" class="text-base font-bold text-white truncate max-w-md">ดูใบรับรอง PDF</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="pdfOpenNewTabBtn" href="#" target="_blank" class="btn-secondary px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <span>เปิดในแท็บใหม่</span>
+          </a>
+          <button onclick="closePdfViewerModal()" class="text-slate-400 hover:text-white text-lg p-1.5">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 w-full rounded-2xl overflow-hidden bg-slate-900 border border-white/10 relative">
+        <iframe id="pdfIframe" src="" class="w-full h-full border-0"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+  <!-- Application Logic -->
+  <script src="js/app.js"></script>
+</body>
+</html>
